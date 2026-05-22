@@ -2,9 +2,8 @@
   "mcpServers": {
     "sequelize": {
       "command": "node",
-      "args": [
-        "C:/Users/vinicius.queiroz/.cursor/projects/empty-window/mcp-sequelize/dist/index.js"
-      ],
+      "args": ["dist/index.js"],
+      "cwd": "${workspaceFolder}/mcp-sequelize",
       "env": {
         "SEQUELIZE_DIALECT": "postgres",
         "SEQUELIZE_HOST": "localhost",

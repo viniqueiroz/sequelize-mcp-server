@@ -43,16 +43,15 @@ Copie `.env.example` para `.env` e ajuste as variáveis.
 
 ## Configuração no Cursor
 
-Em **Cursor Settings → MCP** (ou `~/.cursor/mcp.json`), adicione:
+Em **Cursor Settings → MCP** (ou `~/.cursor/mcp.json`), adicione. Use `cwd` + caminho relativo — o Cursor resolve `${workspaceFolder}` para a raiz do workspace aberto (sem caminho absoluto da máquina):
 
 ```json
 {
   "mcpServers": {
     "sequelize": {
       "command": "node",
-      "args": [
-        "C:/Users/vinicius.queiroz/.cursor/projects/empty-window/mcp-sequelize/dist/index.js"
-      ],
+      "args": ["dist/index.js"],
+      "cwd": "${workspaceFolder}/mcp-sequelize",
       "env": {
         "SEQUELIZE_DIALECT": "postgres",
         "SEQUELIZE_HOST": "localhost",
@@ -66,6 +65,10 @@ Em **Cursor Settings → MCP** (ou `~/.cursor/mcp.json`), adicione:
 }
 ```
 
+Se você abrir **só** a pasta `mcp-sequelize` como workspace, use `"cwd": "${workspaceFolder}"` (mesmos `args`).
+
+Config de projeto (recomendado): copie `cursor-mcp.example.json` para `.cursor/mcp.json` na raiz do workspace.
+
 Para desenvolvimento sem build:
 
 ```json
@@ -73,7 +76,8 @@ Para desenvolvimento sem build:
   "mcpServers": {
     "sequelize": {
       "command": "npx",
-      "args": ["tsx", "C:/Users/vinicius.queiroz/.cursor/projects/empty-window/mcp-sequelize/src/index.ts"],
+      "args": ["tsx", "src/index.ts"],
+      "cwd": "${workspaceFolder}/mcp-sequelize",
       "env": { "...": "..." }
     }
   }
