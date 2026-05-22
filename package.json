@@ -1,0 +1,36 @@
+{
+  "name": "mcp-sequelize",
+  "version": "1.0.0",
+  "description": "MCP server exposing Sequelize ORM operations for Cursor agents",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "mcp-sequelize": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["mcp", "sequelize", "orm", "cursor"],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "sequelize": "^6.37.7",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  },
+  "optionalDependencies": {
+    "pg": "^8.14.1",
+    "pg-hstore": "^2.3.4",
+    "mysql2": "^3.14.0",
+    "sqlite3": "^5.1.7"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "sequelize": {
+      "command": "node",
+      "args": [
+        "C:/Users/vinicius.queiroz/.cursor/projects/empty-window/mcp-sequelize/dist/index.js"
+      ],
+      "env": {
+        "SEQUELIZE_DIALECT": "postgres",
+        "SEQUELIZE_HOST": "localhost",
+        "SEQUELIZE_PORT": "5432",
+        "SEQUELIZE_DATABASE": "myapp",
+        "SEQUELIZE_USERNAME": "postgres",
+        "SEQUELIZE_PASSWORD": "secret"
+      }
+    }
+  }
+}
